@@ -21,6 +21,11 @@ SOURCE_LINE = "[source chunk_id={chunk_id} score={score:.3f}]"
 # off this exact name, so give the inner @tool function in make_search_tool() this name.
 WELLNESS_SEARCH_TOOL_NAME = "search_wellness_knowledge"
 
+# Below this, a chunk is noise: misses scored 0.184-0.332, real hits 0.399+.
+SCORE_FLOOR = 0.35
+# Exact string the graph checks to decline. Keep tool and graph in sync.
+NOTHING_FOUND = "Nothing found in the guide."
+
 
 def build_web_search_tool() -> BaseTool | None:
     """A second source: live web search via Tavily. WRITTEN FOR YOU — this is not a stub.
@@ -64,14 +69,18 @@ def make_search_tool(
         WELLNESS_SEARCH_TOOL_NAME,
         description=f"Search the {corpus_name}. Use for questions about exercise, nutrition, sleep, stress or healthy habits.",
     )
-    def search(query: str):
+    def search(query: str) -> str:
         """
-            https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore/similarity_search_with_score
-            1. `vector_store.similarity_search_with_score` -> a list of Documents.
+        https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore/similarity_search_with_score
+        1. `vector_store.similarity_search_with_score` -> a list of Documents.
         """
-        docs = retriever.vectorstore.similarity_search_with_score(query, k=retriever.search_kwargs["k"])
+        docs = retriever.vectorstore.similarity_search_with_score(
+            query, k=retriever.search_kwargs["k"]
+        )
+
+        docs = filter_documents(docs, SCORE_FLOOR)
         if not docs:
-            return f"Nothing found in {corpus_name} guide for the query"
+            return NOTHING_FOUND
 
         """
             2. For each, format one block as:
@@ -93,3 +102,12 @@ def make_search_tool(
         return "\n\n".join(blocks)
 
     return search
+
+
+def filter_documents(docs, threshold):
+    kept = []
+    for doc, score in docs:
+        if score >= threshold:
+            kept.append((doc, score))
+
+    return kept

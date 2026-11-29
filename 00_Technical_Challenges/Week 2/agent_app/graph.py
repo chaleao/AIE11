@@ -9,7 +9,7 @@ the router (the one real decision in any agent) and the graph that wires it toge
 
 from typing import Annotated, Literal, TypedDict
 
-from langchain_core.messages import BaseMessage
+from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
 from langchain_core.runnables import Runnable
 from langchain_core.tools import BaseTool
 from langgraph.graph.message import add_messages
@@ -18,6 +18,7 @@ from langchain_openai import ChatOpenAI
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 from .index import CHAT_MODEL
+from .tools import NOTHING_FOUND, WELLNESS_SEARCH_TOOL_NAME
 
 SYSTEM_PROMPT = (
     "You are a supportive wellness assistant with a health & wellness knowledge base.\n"
@@ -46,6 +47,27 @@ def should_continue(state: AgentState) -> Literal["tools", "end"]:
     if state["messages"][-1].tool_calls:
         return "tools"
     return "end"
+
+
+DECLINE_MESSAGE = (
+    "I don't have information on that in the Health & Wellness Guide, so I can't answer it. "
+    "For medical questions, please consult a healthcare professional."
+)
+
+
+def after_tools(state: AgentState) -> Literal["agent", "decline"]:
+    """Step 4 augmentation: if the guide search found nothing above SCORE_FLOOR, decline
+    deterministically — the model never gets a second turn to answer from the web or memory."""
+    for message in reversed(state["messages"]):
+        if not isinstance(message, ToolMessage):
+            break  # only look at this round's tool results
+        if message.name == WELLNESS_SEARCH_TOOL_NAME and message.content == NOTHING_FOUND:
+            return "decline"
+    return "agent"
+
+
+def decline(state: AgentState):
+    return {"messages": [AIMessage(content=DECLINE_MESSAGE)]}
 
 
 def build_agent_graph(tools: list[BaseTool]) -> Runnable:
@@ -94,7 +116,9 @@ def build_agent_graph(tools: list[BaseTool]) -> Runnable:
     graph.add_node("tools", ToolNode(tools))
     graph.add_edge(START, "agent")
     graph.add_conditional_edges("agent", should_continue, {"tools": "tools", "end":END})
-    graph.add_edge("tools", "agent")
+    graph.add_node("decline", decline)
+    graph.add_conditional_edges("tools", after_tools, {"agent": "agent", "decline": "decline"})
+    graph.add_edge("decline", END)
 
     print("Agentic RAG built ready to conquer the human species")
     return graph.compile()
