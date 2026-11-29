@@ -95,7 +95,7 @@ def answer_question(request: AskRequest, agent: Runnable) -> AskResponse:
         
         as I don't need to hunt down what Literal a class matches to.....
     """
-    print(json.dumps(result, indent=2, default=lambda o: o.model_dump()))
+    # print(json.dumps(result, indent=2, default=lambda o: o.model_dump()))
 
     messages = result["messages"]
     # print(json.dumps([m.model_dump() for m in messages], indent=2, default=str))
