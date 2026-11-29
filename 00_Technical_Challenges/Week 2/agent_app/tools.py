@@ -45,7 +45,9 @@ def build_web_search_tool() -> BaseTool | None:
     return TavilySearch(max_results=3)
 
 
-def make_search_tool(retriever: BaseRetriever) -> BaseTool:
+def make_search_tool(
+    retriever: BaseRetriever, corpus_name: str = "Health & Wellness Guide"
+) -> BaseTool:
     """Build the `search_wellness_knowledge` tool, closed over a ready retriever.
 
     Args:
@@ -73,4 +75,21 @@ def make_search_tool(retriever: BaseRetriever) -> BaseTool:
     Hint: define an inner `@tool`-decorated function and `return` it. The decorator turns a
     function into a tool; closing over `retriever` is what lets the tool reach your index.
     """
-    raise NotImplementedError("Write make_search_tool() in agent_app/tools.py")
+
+    @tool(
+        WELLNESS_SEARCH_TOOL_NAME,
+        description=f"Search the {corpus_name}. Use for questions about exercise, nutrition, sleep, stress or healthy habits.",
+    )
+    def search(query: str):
+        # https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore/similarity_search_with_score
+        docs = retriever.vectorstore.similarity_search_with_score(query, k=retriever.search_kwargs["k"])
+        if not docs:
+            return f"Nothing found in {corpus_name} guide for the query"
+
+        blocks = []
+        for doc, score in docs:
+            header = SOURCE_LINE.format(chunk_id=doc.metadata["chunk_id"], score=score)
+            blocks.append(f"{header}\n{doc.page_content}")
+        return "\n\n".join(blocks)
+
+    return search
