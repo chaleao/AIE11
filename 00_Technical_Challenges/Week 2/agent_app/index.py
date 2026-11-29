@@ -11,16 +11,23 @@ Task 4). Two differences here:
 """
 
 from pathlib import Path
-
 from langchain_core.retrievers import BaseRetriever
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from qdrant_client import QdrantClient
+from qdrant_client.http.models import Distance, VectorParams
+from agent_app.document_processor import split
+from agent_app.database import store, retrieve
+
+
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 QDRANT_PATH = Path(__file__).resolve().parent.parent / "qdrant_storage"  # on-disk, gitignored
 
 # gpt-5.4-mini: newest-gen, strong tool-calling, fast + cheap for repeated runs.
 # (gpt-5.6-luna/terra are reasoning-only and can't tool-call over chat completions.)
-CHAT_MODEL = "gpt-5.4-mini"
-EMBEDDING_MODEL = "text-embedding-3-small"
+CHAT_MODEL = "gpt-5-nano"
+
 
 
 def build_retriever(corpus_path: Path, k: int = 3) -> BaseRetriever:
@@ -29,30 +36,12 @@ def build_retriever(corpus_path: Path, k: int = 3) -> BaseRetriever:
     Args:
         corpus_path: the .txt file to index.
         k: how many chunks the retriever returns per query.
-
-    Returns:
-        A LangChain retriever (`vector_store.as_retriever(...)`) ready to `.invoke(query)`.
-
-    The moves, all from Session 4 Task 4 (now on disk):
-      1. `TextLoader(corpus_path).load()` -> Documents.
-      2. `RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100)` -> chunks.
-      3. `OpenAIEmbeddings(model=EMBEDDING_MODEL)`, and an on-disk client:
-             client = QdrantClient(path=str(QDRANT_PATH))
-         Create the collection only if it's missing (`client.collection_exists(name)`), build a
-         `QdrantVectorStore`, and `.add_documents(chunks)` ONLY when the collection is empty
-         (`client.count(name).count == 0`) — otherwise reuse what's already on disk.
-      4. `vector_store.as_retriever(search_kwargs={"k": k})`.
-
-    Two things persistence forces you to get right:
-      - Idempotency: don't re-create or re-embed an index that already exists, or you pay to
-        embed every boot (and `create_collection` throws on a collision). Guard both.
-      - `chunk_id`: the chunk's position in the split list is the only id you have. Stamp it
-        into metadata (`chunk.metadata["chunk_id"] = i`) BEFORE adding — it's what makes
-        `Source.chunk_id` mean anything, and once on disk you can't add it retroactively.
-
-    Note: on-disk Qdrant locks its folder to one client, so one server owns it at a time.
-    Delete `qdrant_storage/` if you change the corpus, chunking, or embedding model.
-    Hosted/shared instead? Run a Qdrant server and swap the client for
-    `QdrantClient(url="http://localhost:6333")` — that's the multi-process production path.
     """
-    raise NotImplementedError("Write build_retriever() in agent_app/index.py")
+
+    #Load and slip the file into chunks
+    chunks = split(corpus_path)
+
+    #Store chunks (they get embedded while storing)
+    vector_db = store(chunks, corpus_path.stem)
+    return retrieve(vector_db, k)
+    
