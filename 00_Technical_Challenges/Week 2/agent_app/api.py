@@ -47,6 +47,7 @@ async def lifespan(app: FastAPI):
         app.state.startup_error = f"Expected exactly one .txt in {DATA_DIR}/."
     else:
         try:
+            # THIS IS THE ENTRY POINT WHICH CREATES THE WHOLE SETUP
             app.state.agent = service.build_agent(corpus)
             print(f"[agent_app] agent ready — indexed {corpus.name}", file=sys.stderr)
         except NotImplementedError as exc:

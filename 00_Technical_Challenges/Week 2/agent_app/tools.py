@@ -55,22 +55,6 @@ def make_search_tool(
 
     Returns:
         A LangChain tool the model can call. Its docstring is the model's only instruction
-        for *when* to call it, so write it like one.
-
-    What the tool must do when invoked with a `query`:
-      1. `retriever.invoke(query)` -> a list of Documents.
-      2. For each, format one block as:
-             SOURCE_LINE.format(chunk_id=<from metadata>, score=<similarity>)
-             <the chunk text>
-         Use the `chunk_id` you stamped into metadata in index.py. (A plain retriever does
-         not return scores; if you want a real score, retrieve with
-         `vector_store.similarity_search_with_score` instead — a reasonable Step 4 upgrade.
-         Until then, a placeholder like 0.0 is honest.)
-      3. Join the blocks and return the string. Return a clear "nothing found" string if empty.
-
-    Why the rigid format? The agent only ever returns text. The API needs structured
-    `sources`. That format is the seam the service pulls them back out of — see
-    `service.answer_question`.
 
     Hint: define an inner `@tool`-decorated function and `return` it. The decorator turns a
     function into a tool; closing over `retriever` is what lets the tool reach your index.
@@ -81,15 +65,31 @@ def make_search_tool(
         description=f"Search the {corpus_name}. Use for questions about exercise, nutrition, sleep, stress or healthy habits.",
     )
     def search(query: str):
-        # https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore/similarity_search_with_score
+        """
+            https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore/similarity_search_with_score
+            1. `vector_store.similarity_search_with_score` -> a list of Documents.
+        """
         docs = retriever.vectorstore.similarity_search_with_score(query, k=retriever.search_kwargs["k"])
         if not docs:
             return f"Nothing found in {corpus_name} guide for the query"
 
+        """
+            2. For each, format one block as:
+                     SOURCE_LINE.format(chunk_id=<from metadata>, score=<similarity>)
+                     <the chunk text>
+
+            Why the rigid format? The agent only ever returns text. The API needs structured
+            `sources`. That format is the seam the service pulls them back out of — see
+            `service.answer_question`.
+        """
         blocks = []
         for doc, score in docs:
             header = SOURCE_LINE.format(chunk_id=doc.metadata["chunk_id"], score=score)
             blocks.append(f"{header}\n{doc.page_content}")
+
+        """
+            3. Join the blocks and return the string. Return a clear "nothing found" string if empty.
+        """
         return "\n\n".join(blocks)
 
     return search

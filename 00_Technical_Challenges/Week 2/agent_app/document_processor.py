@@ -9,9 +9,5 @@ def split(path):
 
      for i, chunk in enumerate(chunks):
           chunk.metadata["chunk_id"] = i
-     
-     print(f"Loaded {len(documents)} document(s), split into {len(chunks)} chunks")
-     print("-" * 50)
-     print(chunks[0].page_content[:300] + "...")
 
      return chunks
