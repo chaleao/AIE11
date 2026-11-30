@@ -3,61 +3,244 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agentic Wellness Search — starter</title>
+  <title>Mr. Health — Wellness, made simple</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    textarea { width: 100%; box-sizing: border-box; padding: .6rem; font: inherit; }
-    button { margin-top: .5rem; padding: .5rem 1rem; font: inherit; cursor: pointer; }
-    .banner { background: #fff3cd; color: #664d03; border: 1px solid #ffe69c; padding: .6rem .8rem; border-radius: 6px; font-size: .9rem; }
-    .answer { white-space: pre-wrap; margin-top: 1rem; padding: .8rem; border: 1px solid #8884; border-radius: 6px; }
-    .source { font-size: .85rem; color: #6a6a6a; border-left: 3px solid #8884; padding-left: .6rem; margin: .4rem 0; }
-    .tag { font-size: .75rem; padding: .1rem .4rem; border-radius: 4px; background: #8882; }
+    :root {
+      --bg: #f1f2ef;
+      --card: #fafaf8;
+      --ink: #1d1f1c;
+      --muted: #8a8f88;
+      --sage: #6f8a6a;
+      --line: #e4e6e1;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: var(--sans); color: var(--ink);
+      background: var(--bg); overflow-x: hidden;
+    }
+    /* soft leaf shadows, like sunlight through a plant */
+    body::before {
+      content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 22% 6% at 72% 12%, #d9ddd4 0%, transparent 70%),
+        radial-gradient(ellipse 18% 5% at 82% 22%, #dde0d8 0%, transparent 70%),
+        radial-gradient(ellipse 25% 7% at 64% 4%, #dcdfd7 0%, transparent 70%),
+        radial-gradient(ellipse 30% 9% at 90% 8%, #e1e4dd 0%, transparent 70%);
+      filter: blur(18px); transform: rotate(-24deg);
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 14vh 20px 80px; }
+
+    h1 {
+      font-family: var(--serif); font-weight: 400; text-align: center;
+      font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.08; margin: 0 0 9vh;
+      background: linear-gradient(90deg, #6d716b, #2a2c28 55%, #6d716b);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    h1 em { font-style: italic; }
+
+    .composer { position: relative; }
+    /* the little stack of guide pages peeking out above the box */
+    .pages { position: absolute; left: 34px; top: -62px; height: 70px; width: 200px; pointer-events: none; }
+    .page {
+      position: absolute; width: 96px; height: 76px; background: #fff; border-radius: 6px;
+      box-shadow: 0 2px 10px #0000001a; padding: 10px 9px;
+    }
+    .page::before {
+      content: ""; display: block; height: 100%;
+      background: repeating-linear-gradient(#d6d9d3 0 2px, transparent 2px 7px);
+    }
+    .page:nth-child(1) { left: 0; top: 14px; transform: rotate(-8deg); }
+    .page:nth-child(2) { left: 52px; top: 0; }
+    .page:nth-child(3) { left: 104px; top: 12px; transform: rotate(7deg); }
+    .page span {
+      position: absolute; top: 6px; left: 9px; font: 600 7px var(--sans); letter-spacing: .06em;
+      color: var(--sage); background: #fff; padding-right: 3px;
+    }
+
+    .box {
+      position: relative; background: var(--card); border: 1px solid #fff; border-radius: 34px;
+      padding: 22px 22px 16px; box-shadow: 0 24px 60px -18px #0000002e, 0 2px 0 #ffffff inset;
+    }
+    .row { display: flex; align-items: flex-start; gap: 12px; }
+    .chip {
+      flex: none; padding: 6px 12px; border-radius: 999px; background: #ecede9;
+      font-size: .95rem; color: #3b3e39; white-space: nowrap;
+    }
+    textarea {
+      flex: 1; border: 0; outline: 0; resize: none; background: transparent; min-height: 64px;
+      font: italic 1.05rem/1.5 var(--sans); color: var(--ink); padding-top: 5px;
+    }
+    textarea::placeholder { color: #7f8a90; }
+    .tools { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+    .k { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; }
+    .k svg { width: 26px; height: 26px; color: var(--ink); }
+    .k select { border: 0; background: transparent; font: inherit; color: var(--ink); cursor: pointer; }
+    .send {
+      width: 56px; height: 56px; border-radius: 50%; border: 0; background: #111; color: #fff;
+      display: grid; place-items: center; cursor: pointer; transition: transform .15s, opacity .15s;
+    }
+    .send:hover { transform: translateX(2px); }
+    .send:disabled { opacity: .4; cursor: default; transform: none; }
+    .send svg { width: 26px; height: 26px; }
+
+    .tagline { text-align: center; color: var(--muted); line-height: 1.6; margin: 44px 0 18px; }
+    .examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .examples button {
+      border: 1px solid var(--line); background: #ffffffa0; border-radius: 999px; padding: 6px 14px;
+      font: .85rem var(--sans); color: #555a53; cursor: pointer;
+    }
+    .examples button:hover { border-color: var(--sage); color: var(--ink); }
+
+    #out { margin-top: 40px; }
+    .result {
+      background: var(--card); border-radius: 24px; padding: 26px 28px; border: 1px solid #fff;
+      box-shadow: 0 16px 40px -20px #00000026; animation: rise .35s ease;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    .q { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 14px; }
+    .answer { white-space: pre-wrap; line-height: 1.65; }
+    .badge {
+      display: inline-block; margin-top: 18px; font-size: .75rem; padding: 3px 10px; border-radius: 999px;
+      background: #e6ece4; color: var(--sage);
+    }
+    .badge.off { background: #ecede9; color: var(--muted); }
+    h3 { font: 600 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 24px 0 10px; }
+    .source { border-left: 2px solid var(--sage); padding: 2px 0 2px 12px; margin: 10px 0; font-size: .88rem; color: #4b4f49; }
+    .source b { font-weight: 600; color: var(--ink); margin-right: 6px; }
+    .score { font-variant-numeric: tabular-nums; color: var(--muted); }
+    details { margin-top: 18px; font-size: .85rem; color: #555a53; }
+    summary { cursor: pointer; color: var(--muted); }
+    ol { padding-left: 20px; }
+    li { margin: 6px 0; white-space: pre-wrap; word-break: break-word; }
+    li code { font-size: .78rem; background: #ecede9; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+    .thinking { text-align: center; color: var(--muted); font-style: italic; }
+    .error { color: #9a3b2f; }
+    footer { text-align: center; margin-top: 48px; font-size: .8rem; color: var(--muted); }
+    footer a { color: inherit; }
   </style>
 </head>
 <body>
-  <h1>Agentic Wellness Search</h1>
+  <main>
+    <h1>Wellness<br />made <em>Simple</em></h1>
 
-  <p class="banner">
-    ⚠️ <strong>This is a starter page — part of the challenge is to replace it.</strong>
-    It exists only to prove the backend works. Build your own UI (streaming, chat history,
-    a sources panel, your own styling) against the same <code>POST /ask</code> endpoint.
-    API docs are at <a href="/docs">/docs</a>.
-  </p>
+    <form class="composer" id="form">
+      <div class="pages" aria-hidden="true">
+        <div class="page"><span>SLEEP</span></div>
+        <div class="page"><span>NUTRITION</span></div>
+        <div class="page"><span>STRESS</span></div>
+      </div>
+      <div class="box">
+        <div class="row">
+          <span class="chip">Wellness Guide</span>
+          <label for="q" class="sr" hidden>Your question</label>
+          <textarea id="q" rows="2" placeholder="Ask about sleep, stress, nutrition, exercise…"></textarea>
+        </div>
+        <div class="tools">
+          <label class="k" title="How many guide chunks to retrieve">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" /><circle cx="8" cy="6" r="2" fill="#fafaf8" /><circle cx="15" cy="12" r="2" fill="#fafaf8" /><circle cx="10" cy="18" r="2" fill="#fafaf8" />
+            </svg>
+            <select id="k" aria-label="Chunks to retrieve">
+              <option value="1">1 source</option><option value="2">2 sources</option>
+              <option value="3" selected>3 sources</option><option value="5">5 sources</option>
+            </select>
+          </label>
+          <button class="send" id="send" type="submit" aria-label="Ask">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h16M14 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </form>
 
-  <textarea id="q" rows="3" placeholder="Ask a wellness question…">What are some tips for better sleep?</textarea>
-  <button id="go">Ask</button>
+    <p class="tagline">Answers from a trusted wellness guide, with the sources to prove it.<br />If the guide doesn't know, it says so.</p>
+    <div class="examples" id="examples">
+      <button type="button">How many hours of sleep do adults need?</button>
+      <button type="button">What is progressive overload?</button>
+      <button type="button">How much fiber should I eat per day?</button>
+      <button type="button">What dose of ibuprofen should I take?</button>
+    </div>
 
-  <div id="out"></div>
+    <div id="out" aria-live="polite"></div>
+
+    <footer>Not medical advice · <a href="/docs">API docs</a></footer>
+  </main>
 
   <script>
+    const form = document.getElementById("form");
+    const q = document.getElementById("q");
+    const send = document.getElementById("send");
     const out = document.getElementById("out");
-    document.getElementById("go").addEventListener("click", async () => {
-      const question = document.getElementById("q").value.trim();
-      if (!question) return;
-      out.innerHTML = "<p>Thinking…</p>";
+
+    // Build DOM with textContent so model output is never parsed as HTML.
+    function el(tag, props = {}, ...kids) {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...kids);
+      return node;
+    }
+
+    async function ask(question) {
+      send.disabled = true;
+      out.replaceChildren(el("p", { className: "thinking", textContent: "Checking the guide…" }));
       try {
         const res = await fetch("/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, k: 3 }),
+          body: JSON.stringify({ question, k: Number(document.getElementById("k").value) }),
         });
-        if (!res.ok) {
-          const err = await res.json().catch(() => ({}));
-          out.innerHTML = `<p class="banner">${res.status}: ${err.detail || "request failed"}</p>`;
-          return;
-        }
-        const data = await res.json();
-        const sources = (data.sources || [])
-          .map((s) => `<div class="source">[chunk ${s.chunk_id} · ${s.score.toFixed(3)}] ${s.preview}</div>`)
-          .join("");
-        out.innerHTML =
-          `<div class="answer">${data.answer}</div>` +
-          `<p><span class="tag">retrieval: ${data.used_retrieval ? "used" : "not used"}</span></p>` +
-          sources;
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(`${res.status}: ${typeof data.detail === "string" ? data.detail : "request failed"}`);
+        render(question, data);
       } catch (e) {
-        out.innerHTML = `<p class="banner">Network error: ${e}</p>`;
+        out.replaceChildren(el("div", { className: "result" }, el("p", { className: "error", textContent: String(e.message || e) })));
+      } finally {
+        send.disabled = false;
       }
+    }
+
+    function render(question, data) {
+      const card = el("div", { className: "result" },
+        el("p", { className: "q", textContent: question }),
+        el("div", { className: "answer", textContent: data.answer }),
+        el("span", {
+          className: "badge" + (data.used_retrieval ? "" : " off"),
+          textContent: data.used_retrieval ? "Searched the guide" : "Answered without searching",
+        }),
+      );
+      if (data.sources?.length) {
+        card.append(el("h3", { textContent: "Sources" }));
+        for (const s of data.sources) {
+          card.append(el("div", { className: "source" },
+            el("b", { textContent: `Chunk ${s.chunk_id}` }),
+            el("span", { className: "score", textContent: `score ${s.score.toFixed(3)}` }),
+            el("div", { textContent: s.preview + "…" }),
+          ));
+        }
+      }
+      if (data.trace?.length) {
+        const steps = el("ol");
+        for (const t of data.trace) steps.append(el("li", {}, el("code", { textContent: t.node }), t.detail));
+        card.append(el("details", {}, el("summary", { textContent: `How it got there (${data.trace.length} steps)` }), steps));
+      }
+      out.replaceChildren(card);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const question = q.value.trim();
+      if (question && !send.disabled) ask(question);
+    });
+    // Enter sends, Shift+Enter makes a new line
+    q.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+    });
+    document.getElementById("examples").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      q.value = e.target.textContent;
+      form.requestSubmit();
     });
   </script>
 </body>

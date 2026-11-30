@@ -11,6 +11,7 @@ there the tool returned a loose string. Here the output format matters, because
 import os
 
 from langchain_core.retrievers import BaseRetriever
+from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool, tool
 
 # The per-source line format the tool must emit, and the service must parse. Keep them in
@@ -69,13 +70,13 @@ def make_search_tool(
         WELLNESS_SEARCH_TOOL_NAME,
         description=f"Search the {corpus_name}. Use for questions about exercise, nutrition, sleep, stress or healthy habits.",
     )
-    def search(query: str) -> str:
+    def search(query: str, config: RunnableConfig) -> str:
         """
         https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore/similarity_search_with_score
         1. `vector_store.similarity_search_with_score` -> a list of Documents.
         """
         docs = retriever.vectorstore.similarity_search_with_score(
-            query, k=retriever.search_kwargs["k"]
+            query, k=config.get("configurable", {}).get("k", retriever.search_kwargs["k"])
         )
 
         docs = filter_documents(docs, SCORE_FLOOR)

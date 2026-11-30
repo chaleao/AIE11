@@ -74,7 +74,11 @@ def answer_question(request: AskRequest, agent: Runnable) -> AskResponse:
                             preview=<first ~160 chars>). This is exactly the structured-output
                             seam from the notebook: messy text in, typed objects out.
     """
-    result = agent.invoke({"messages": [HumanMessage(content=request.question)]})
+    # request.k travels to the search tool through the run config (the graph is built once at startup)
+    result = agent.invoke(
+        {"messages": [HumanMessage(content=request.question)]},
+        config={"configurable": {"k": request.k}},
+    )
 
     """ Notes:
         The message.type is a default value and it gets hidden from the final JSON Response. 
