@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="2060" viewBox="0 0 1700 2060" font-family="Helvetica, Arial, sans-serif" fill="none" stroke="#1a1a1a">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+    </marker>
+    <g id="doc">
+      <path d="M0 0 h22 l10 10 v32 h-32 z M22 0 v10 h10" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+
+  <rect width="1700" height="2060" fill="#fafafa" stroke="none"/>
+
+  <!-- ================= INGESTION ================= -->
+  <rect x="520" y="90" width="1090" height="475" rx="10" stroke-width="2"/>
+  <text x="560" y="140" font-size="26" fill="#1a1a1a" stroke="none">Ingestion (at startup)</text>
+
+  <rect x="550" y="255" width="210" height="210" rx="8" stroke-width="2"/>
+  <use href="#doc" x="639" y="292"/>
+  <text x="655" y="380" font-size="21" text-anchor="middle" fill="#1a1a1a" stroke="none">HealthWellness</text>
+  <text x="655" y="406" font-size="21" text-anchor="middle" fill="#1a1a1a" stroke="none">Guide.txt</text>
+
+  <line x1="765" y1="360" x2="862" y2="360" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="813" y="345" font-size="16" text-anchor="middle" fill="#555" stroke="none">text</text>
+
+  <rect x="865" y="175" width="405" height="350" rx="8" stroke-width="2"/>
+  <use href="#doc" x="905" y="198"/>
+  <text x="950" y="226" font-size="23" fill="#1a1a1a" stroke="none">Chunks (45)</text>
+  <rect x="905" y="270" width="92" height="82" rx="8" stroke-width="2"/><use href="#doc" x="935" y="290"/>
+  <rect x="1022" y="270" width="92" height="82" rx="8" stroke-width="2"/><use href="#doc" x="1052" y="290"/>
+  <rect x="1139" y="270" width="92" height="82" rx="8" stroke-width="2"/><use href="#doc" x="1169" y="290"/>
+  <rect x="905" y="375" width="92" height="82" rx="8" stroke-width="2"/><use href="#doc" x="935" y="395"/>
+  <rect x="1022" y="375" width="92" height="82" rx="8" stroke-width="2"/><use href="#doc" x="1052" y="395"/>
+  <rect x="1139" y="375" width="92" height="82" rx="8" stroke-width="2"/><use href="#doc" x="1169" y="395"/>
+  <text x="1067" y="500" font-size="17" text-anchor="middle" fill="#555" stroke="none">500 chars · 100 overlap</text>
+
+  <line x1="1272" y1="360" x2="1372" y2="360" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1322" y="345" font-size="16" text-anchor="middle" fill="#555" stroke="none">chunks</text>
+
+  <rect x="1375" y="255" width="210" height="210" rx="8" stroke-width="2"/>
+  <use href="#doc" x="1464" y="285"/>
+  <text x="1480" y="362" font-size="20" text-anchor="middle" fill="#1a1a1a" stroke="none">QdrantVectorStore</text>
+  <text x="1480" y="390" font-size="16" text-anchor="middle" fill="#1a1a1a" stroke="none">embeds + saves chunks</text>
+  <text x="1480" y="414" font-size="14" text-anchor="middle" fill="#555" stroke="none">text-embedding-3-small</text>
+  <text x="1480" y="440" font-size="16" text-anchor="middle" fill="#b8860b" stroke="none">($) first boot only</text>
+
+  <!-- ingestion -> qdrant -->
+  <path d="M1480 465 V580 Q1480 595 1465 595 H1320 Q1305 595 1305 610 V832" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1468" y="585" font-size="16" text-anchor="end" fill="#555" stroke="none">vectors</text>
+
+  <!-- ================= USER ================= -->
+  <rect x="90" y="620" width="375" height="330" rx="10" stroke-width="2"/>
+  <circle cx="145" cy="657" r="8" stroke-width="2"/>
+  <path d="M131 679 q14 -16 28 0" stroke-width="2"/>
+  <text x="170" y="670" font-size="24" fill="#1a1a1a" stroke="none">User (web page)</text>
+  <rect x="120" y="710" width="315" height="200" rx="8" stroke-width="2"/>
+  <text x="142" y="775" font-size="22" fill="#1a1a1a" stroke="none">Query: How many</text>
+  <text x="142" y="805" font-size="22" fill="#1a1a1a" stroke="none">hours of sleep do</text>
+  <text x="142" y="835" font-size="22" fill="#1a1a1a" stroke="none">adults need?</text>
+  <text x="142" y="880" font-size="18" fill="#555" stroke="none">k = 3</text>
+
+  <line x1="277" y1="950" x2="277" y2="1007" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="290" y="985" font-size="16" fill="#555" stroke="none">question + k</text>
+
+  <!-- ================= FASTAPI ================= -->
+  <rect x="90" y="1010" width="375" height="170" rx="10" stroke-width="2" fill="#e7f0fb" stroke="#2b6cb0"/>
+  <text x="115" y="1055" font-size="24" fill="#1a1a1a" stroke="none">FastAPI</text>
+  <text x="115" y="1100" font-size="19" fill="#1a1a1a" stroke="none">POST /ask</text>
+  <text x="115" y="1140" font-size="17" fill="#555" stroke="none">AskRequest: Pydantic checks the input</text>
+
+  <!-- fastapi -> START -->
+  <path d="M465 1040 H500 V740 H557" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ================= AGENT GRAPH ================= -->
+  <rect x="520" y="620" width="1090" height="880" rx="10" stroke-width="2"/>
+  <text x="560" y="668" font-size="26" fill="#1a1a1a" stroke="none">Agent graph (LangGraph)</text>
+
+  <rect x="560" y="720" width="90" height="40" rx="20" stroke-width="2"/>
+  <text x="605" y="746" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">START</text>
+  <line x1="605" y1="760" x2="605" y2="797" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- agent node -->
+  <rect x="555" y="800" width="280" height="210" rx="8" stroke-width="2" fill="#e7f0fb" stroke="#2b6cb0"/>
+  <circle cx="587" cy="840" r="5" stroke-width="2"/>
+  <circle cx="610" cy="825" r="5" stroke-width="2"/>
+  <circle cx="607" cy="860" r="5" stroke-width="2"/>
+  <path d="M592 837 L605 828 M591 844 L603 856 M610 830 L608 855" stroke-width="2"/>
+  <text x="635" y="850" font-size="23" fill="#1a1a1a" stroke="none">agent</text>
+  <text x="695" y="890" font-size="16" text-anchor="middle" fill="#555" stroke="none">gpt-5-nano</text>
+  <text x="695" y="915" font-size="16" text-anchor="middle" fill="#555" stroke="none">search or answer?</text>
+  <text x="695" y="942" font-size="16" text-anchor="middle" fill="#b8860b" stroke="none">($) OpenAI call</text>
+  <rect x="570" y="958" width="250" height="34" rx="6" stroke-width="1.5" fill="#fff3cd" stroke="#b8860b"/>
+  <text x="695" y="981" font-size="15" text-anchor="middle" fill="#1a1a1a" stroke="none">strict prompt</text>
+
+  <!-- agent -> should_continue -->
+  <line x1="695" y1="1010" x2="695" y2="1042" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <polygon points="600,1085 695,1045 790,1085 695,1125" stroke-width="2" fill="#ffffff"/>
+  <text x="695" y="1090" font-size="15" text-anchor="middle" fill="#1a1a1a" stroke="none">should_continue</text>
+
+  <!-- should_continue -> tools (hops over the loop line) -->
+  <path d="M790 1085 H807 a8 8 0 0 1 16 0 H880 V880 H917" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="852" y="1110" font-size="15" text-anchor="middle" fill="#555" stroke="none">tool call</text>
+
+  <!-- tools node -->
+  <rect x="920" y="720" width="660" height="315" rx="8" stroke-width="2"/>
+  <text x="945" y="758" font-size="22" fill="#1a1a1a" stroke="none">tools</text>
+
+  <rect x="945" y="780" width="610" height="235" rx="8" stroke-width="2"/>
+  <text x="965" y="810" font-size="18" fill="#1a1a1a" stroke="none">Guide search</text>
+
+  <rect x="965" y="835" width="365" height="130" rx="8" stroke-width="2" fill="#e7f0fb" stroke="#2b6cb0"/>
+  <ellipse cx="995" cy="857" rx="11" ry="5" stroke-width="2"/>
+  <path d="M984 857 v14 a11 5 0 0 0 22 0 v-14" stroke-width="2"/>
+  <text x="1147" y="880" font-size="20" text-anchor="middle" fill="#1a1a1a" stroke="none">QdrantVectorStore</text>
+  <text x="1147" y="908" font-size="16" text-anchor="middle" fill="#1a1a1a" stroke="none">embeds the query + finds top k</text>
+  <text x="1147" y="945" font-size="15" text-anchor="middle" fill="#b8860b" stroke="none">($) OpenAI call</text>
+
+  <line x1="1332" y1="900" x2="1372" y2="900" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="1375" y="835" width="160" height="130" rx="8" stroke-width="2" fill="#fff3cd" stroke="#b8860b"/>
+  <text x="1455" y="880" font-size="19" text-anchor="middle" fill="#1a1a1a" stroke="none">Score floor</text>
+  <text x="1455" y="908" font-size="19" text-anchor="middle" fill="#1a1a1a" stroke="none">≥ 0.35</text>
+  <text x="1455" y="945" font-size="15" text-anchor="middle" fill="#b8860b" stroke="none">Step 4 change</text>
+
+  <text x="965" y="995" font-size="15" fill="#555" stroke="none">nothing left → "Nothing found"</text>
+
+
+  <!-- tools -> after_tools -->
+  <line x1="1250" y1="1035" x2="1250" y2="1212" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1262" y="1130" font-size="15" fill="#555" stroke="none">results</text>
+
+  <polygon points="1140,1265 1250,1215 1360,1265 1250,1315" stroke-width="2" fill="#fff3cd" stroke="#b8860b"/>
+  <text x="1250" y="1262" font-size="18" text-anchor="middle" fill="#1a1a1a" stroke="none">after_tools</text>
+  <text x="1250" y="1285" font-size="14" text-anchor="middle" fill="#b8860b" stroke="none">Step 4 change</text>
+
+  <!-- after_tools -> agent (loop) -->
+  <path d="M1140 1265 H815 V1013" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="960" y="1255" font-size="15" text-anchor="middle" fill="#555" stroke="none">found something → back to agent</text>
+
+  <!-- after_tools -> decline -->
+  <path d="M1360 1265 H1465 V1337" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1370" y="1253" font-size="15" fill="#555" stroke="none">nothing found</text>
+
+  <rect x="1350" y="1340" width="230" height="110" rx="8" stroke-width="2" fill="#fff3cd" stroke="#b8860b"/>
+  <text x="1465" y="1385" font-size="20" text-anchor="middle" fill="#1a1a1a" stroke="none">decline</text>
+  <text x="1465" y="1415" font-size="16" text-anchor="middle" fill="#555" stroke="none">fixed message</text>
+
+  <!-- should_continue -> END -->
+  <line x1="695" y1="1125" x2="695" y2="1417" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="707" y="1200" font-size="15" fill="#555" stroke="none">no tool call</text>
+  <text x="707" y="1220" font-size="15" fill="#555" stroke="none">→ final answer</text>
+
+  <!-- decline -> END -->
+  <line x1="1350" y1="1440" x2="743" y2="1440" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="650" y="1420" width="90" height="40" rx="20" stroke-width="2"/>
+  <text x="695" y="1446" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">END</text>
+
+  <!-- END -> output -->
+  <line x1="695" y1="1460" x2="695" y2="1557" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="710" y="1530" font-size="16" fill="#555" stroke="none">messages → answer_question()</text>
+
+  <!-- ================= OUTPUT ================= -->
+  <rect x="520" y="1560" width="1090" height="330" rx="10" stroke-width="2"/>
+  <text x="553" y="1605" font-size="22" fill="#1a1a1a" stroke="none">AskResponse</text>
+  <text x="553" y="1665" font-size="21" fill="#1a1a1a" stroke="none">answer: Adults typically need 7-9 hours of sleep per night.</text>
+  <text x="553" y="1715" font-size="21" fill="#1a1a1a" stroke="none">used_retrieval: true</text>
+  <text x="553" y="1765" font-size="21" fill="#1a1a1a" stroke="none">sources: chunk 17 (0.650) · chunk 19 (0.382) · chunk 18 (0.369)</text>
+  <text x="553" y="1815" font-size="21" fill="#1a1a1a" stroke="none">trace: searched the guide → got 3 chunks → answered</text>
+
+  <!-- output -> fastapi (response) -->
+  <path d="M520 1725 H277 V1183" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="290" y="1500" font-size="16" fill="#555" stroke="none">JSON</text>
+
+  <!-- legend -->
+  <text x="90" y="1990" font-size="18" fill="#555" stroke="none">($) = paid call · blue = new in Week 2 · yellow = Step 4 change</text>
+</svg>
