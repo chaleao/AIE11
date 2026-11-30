@@ -4,8 +4,7 @@ Corpus: HealthWellnessGuide.txt · k=3 · Tavily web search ON · run 2026-11-29
 
 I reused 8 questions from Week 1 (`../Week 1/QUESTIONS.md`) so I can compare the agent against my plain RAG.
 I dropped Week 1's #5 and #6 and added 2 "should NOT retrieve" questions, because Week 1 never had to decide
-*whether* to search and that's the new thing this week. Raw output in `run_before.txt`. I checked every
-answer against the guide text.
+*whether* to search and that's the new thing this week.
 
 ## Before (baseline)
 
@@ -33,7 +32,7 @@ Not covered: a "needs 2 chunks" question. Week 1's #5 (morning + evening routine
 What I changed: in `tools.py` any chunk under `SCORE_FLOOR = 0.35` gets dropped, and if nothing is left the
 tool returns `NOTHING_FOUND`. In `graph.py` I added a second router, `after_tools`, after the tools node.
 If the guide search came back empty it goes to a `decline` node with a fixed message and ends, so the model
-never gets another turn to go to Tavily or make something up. Raw output in `run_after.txt`.
+never gets another turn to go to Tavily or make something up. Raw output in `runs/run_after.txt`.
 
 | # | Question | Before | After | Sources kept (score) | Change |
 |---|----------|--------|-------|----------------------|--------|
@@ -55,7 +54,7 @@ never gets another turn to go to Tavily or make something up. Raw output in `run
 #8 was still bugging me, the floor can't fix it because the chunk is actually relevant. So I changed the
 system prompt to "Use ONLY facts stated in the tool results" and told it to say when the guide only names
 something without explaining it. I also removed the line telling it to use web search when the guide doesn't
-have the answer, because that was pulling the other way. Raw output in `run_after_prompt.txt`.
+have the answer, because that was pulling the other way. Raw output in `runs/run_after_prompt.txt`.
 
 | # | Question | After 1 | After 2 | Change |
 |---|----------|---------|---------|--------|
@@ -71,7 +70,7 @@ have the answer, because that was pulling the other way. Raw output in `run_afte
 
 "125 * 8" still got answered, but that's not in the guide. So I changed the prompt line "For anything else,
 just answer directly" to decline anything off-topic (math, coding, general knowledge) and only reply to
-greetings. Raw output in `run_after_scope.txt`.
+greetings. Raw output in `runs/run_after_scope.txt`.
 
 | # | Question | After 2 | After 3 | Change |
 |---|----------|---------|---------|--------|
