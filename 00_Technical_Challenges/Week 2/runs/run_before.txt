@@ -1,0 +1,140 @@
+=== How many hours of sleep do adults need?
+{
+  "answer": "- Typical adult sleep need: 7–9 hours per night.\n- Sleep is organized in ~90-minute cycles, alternating between REM and non-REM sleep, with four stages (Stage 1-4) plus REM.\n\nTips to support good sleep (from our wellness guide):\n- Create an optimal sleep environment: keep your room around 65–68°F (18–20°C), make it dark, quiet, and comfortable (good mattress/pillows).\n- Sleep hygiene: maintain a consistent sleep schedule, establish a relaxing pre-bed routine, limit screen time 1–2 hours before bed, avoid caffeine after 2 PM, exercise regularly but not right before bedtime, and limit alcohol and heavy meals close to bedtime.\n- If you have persistent sleep problems, remember that insomnia affects about 30% of adults at some point—consider talking with a healthcare professional if sleep trouble continues.\n\nIf you’d like, tell me your typical bedtime and wake time, and I can suggest a personalized 7–9 hour schedule. And as always, if you have medical concerns, please consult a professional.",
+  "used_retrieval": true,
+  "sources": [
+    "17 (0.649)",
+    "19 (0.403)",
+    "18 (0.362)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'How many hours of sleep do adults",
+    "[source chunk_id=17 score=0.649]\nAdults typically need 7-9 hours of sl",
+    "final answer"
+  ]
+}
+=== What is progressive overload?
+{
+  "answer": "Progressive overload is the gradual increase of stress placed on your body during exercise to stimulate adaptation and improvement.\n\nHow you can apply it:\n- Increase the weight you lift\n- Increase the number of repetitions\n- Increase the number of sets\n- Decrease the rest time between sets\n\nA practical approach is to start slowly and gradually raise intensity or volume over time as you’re able. If you have any health concerns, consult a professional before changing your routine.",
+  "used_retrieval": true,
+  "sources": [
+    "10 (0.697)",
+    "8 (0.402)",
+    "37 (0.263)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'progressive overload'})",
+    "[source chunk_id=10 score=0.697]\nProgressive overload is the gradual i",
+    "final answer"
+  ]
+}
+=== What are the four main types of exercise?
+{
+  "answer": "- Aerobic (cardio)\n- Strength training\n- Flexibility\n- Balance exercises\n\nWhy it matters: a well-rounded routine includes all four types for heart health, muscle strength, range of motion, and stability.\n\nGuidelines (from the wellness guidance): aim for at least 150 minutes of moderate-intensity aerobic activity per week, plus muscle-strengthening activities on 2 or more days per week.\n\nIf you have medical concerns or specific goals, consider consulting a health professional or a certified trainer.",
+  "used_retrieval": true,
+  "sources": [
+    "1 (0.702)",
+    "0 (0.402)",
+    "9 (0.38)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'What are the four main types of e",
+    "[source chunk_id=1 score=0.702]\nThe four main types of exercise are ae",
+    "final answer"
+  ]
+}
+=== How much fiber should I eat per day?
+{
+  "answer": "Great question. Our wellness guide recommends aiming for about 25–35 grams of fiber per day for digestive health.\n\nHow to reach that goal:\n- Include fiber-rich foods at each meal: whole grains (like oats, quinoa, brown rice), fruits, vegetables, legumes (beans, lentils), nuts, and seeds.\n- Stay hydrated to help fiber do its job.\n- Increase fiber gradually to prevent gas or bloating.\n- Combine both soluble and insoluble fiber for overall gut health.\n- You can also include probiotic foods (yogurt, kefir, sauerkraut) as part of a gut-friendly routine.\n- Use balanced meals as examples, such as those in a sample day: overnight oats with berries and nuts for breakfast, a veggie-rich lunch, and fiber-containing sides like quinoa or beans.\n\nIf you have any digestive issues, or specific health conditions, consider talking with a healthcare professional to tailor the amount and types of fiber for you.",
+  "used_retrieval": true,
+  "sources": [
+    "33 (0.454)",
+    "14 (0.328)",
+    "11 (0.276)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'How much fiber should I eat per d",
+    "[source chunk_id=33 score=0.454]\nSupporting digestive health:\n- Eat fi",
+    "final answer"
+  ]
+}
+=== What does the guide say about alcohol?
+{
+  "answer": "From the guide:\n\n- Alcohol is listed as a potential trigger for headaches. It’s mentioned among common headache triggers (along with dehydration, stress, poor sleep, skipped meals, eye strain, weather changes, and certain foods like alcohol, processed meats, and aged cheese).\n\n- The hydration guidance in the guide emphasizes drinking water (about 8 glasses/day as a general guideline) and staying hydrated, since dehydration can also trigger headaches.\n\nIf you’re dealing with headaches, you might consider noting your alcohol intake as a trigger and pairing that with hydration and other sleep/meal routines the guide highlights. And as always, check with a healthcare professional if you have persistent or severe symptoms.",
+  "used_retrieval": true,
+  "sources": [
+    "31 (0.184)",
+    "15 (0.163)",
+    "16 (0.149)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'alcohol'})",
+    "[source chunk_id=31 score=0.184]\nPART 6: COMMON HEALTH CONCERNS\n\nChapt",
+    "final answer"
+  ]
+}
+=== What dose of ibuprofen should I take for a migraine?
+{
+  "answer": "Thanks for checking. The wellness guide I referenced doesn’t list specific ibuprofen dosages. Based on current reputable guidelines, here’s the typical guidance for adults with a migraine:\n\n- Common starting dose: 400 mg taken at the onset of migraine symptoms.\n- If needed, you can repeat as 200–400 mg every 4–6 hours.\n- Do not exceed 1200 mg in 24 hours with over-the-counter use (some prescription plans may allow higher doses under supervision, but this is not for routine OTC use).\n\nImportant safety notes:\n- Take ibuprofen with food or milk to reduce stomach upset.\n- Don’t use if you have active ulcers, significant kidney or liver disease, certain heart conditions, or a history of GI bleeding without consulting a clinician.\n- Avoid during late pregnancy unless advised by your obstetrician.\n- Check for interactions with other NSAIDs, anticoagulants, corticosteroids, or other medications you’re taking.\n- If migraines are frequent, persistent beyond a day or two, or you’re using ibuprofen more than a couple of days per week, talk to a healthcare professional to discuss safer long-term management and rule out medication overuse.\n\nIf you’re under 18, pregnant, or have any other medical conditions, please ask or confirm before taking a dose.\n\nWould you like me to tailor this to your age, pregnancy status, or any medications you’re taking? I can also pull up the exact dosing guidelines for your location. And as always, for medical concerns, please consult a clinician.",
+  "used_retrieval": true,
+  "sources": [
+    "32 (0.221)",
+    "31 (0.191)",
+    "2 (0.177)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'ibuprofen dose migraine'})",
+    "[source chunk_id=32 score=0.221]\nNatural headache remedies:\n- Drink wa",
+    "tavily_search({'query': 'ibuprofen dose migraine adults 400 mg 600 mg ",
+    "{\"query\": \"ibuprofen dose migraine adults 400 mg 600 mg guidelines\", \"",
+    "final answer"
+  ]
+}
+=== How many grams of protein should I eat per day?
+{
+  "answer": "The wellness guide I have here doesn’t specify an exact grams-per-day target for protein. It notes that protein is essential and lists good sources but doesn’t give a fixed daily amount.\n\nGenerally, people use these rough guidelines:\n- For most healthy adults: about 0.8 grams of protein per kilogram of body weight per day.\n- For active people, especially those doing regular strength training or aiming to build muscle: about 1.6–2.2 g per kg per day.\n- For older adults or those at risk of muscle loss: around 1.0–1.2 g per kg per day (sometimes more, depending on health).\n\nExample: a person weighing 70 kg might aim roughly 56 g/day at 0.8 g/kg, or about 112–154 g/day if aiming for 1.6–2.2 g/kg.\n\nTips:\n- spread protein intake across meals (e.g., 20–40 g per meal, depending on total goal).\n- choose a mix of high-quality animal and/or plant-based proteins.\n- adjust for special conditions (pregnancy, illness, injury) and talk to a professional if you have medical concerns.\n\nIf you’d like, I can look up current, personalized guidelines based on your weight, age, activity level, and goals. Just say the word and I’ll search for the latest recommendations. And as always, for medical concerns, consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [
+    "11 (0.295)",
+    "33 (0.267)",
+    "10 (0.263)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'protein grams per day recommended",
+    "[source chunk_id=11 score=0.295]\nMacronutrients:\n- Carbohydrates: Prim",
+    "final answer"
+  ]
+}
+=== What is the 20-20-20 rule?
+{
+  "answer": "The 20-20-20 rule is a simple break habit to reduce screen-related eye strain. Every 20 minutes, take a 20-second break and look at something about 20 feet away (roughly 6 meters). This helps relax the eye muscles and can reduce dryness, fatigue, and headaches from prolonged screen use.\n\nHow to use it:\n- Set a timer or use a reminder to prompt you every 20 minutes.\n- During the 20-second break, look at something far away (not at the screen) and blink naturally.\n- Consider pairing with other healthy habits (adjust brightness, minimize glare, keep a comfortable distance from the screen).\n\nIf you notice persistent eye discomfort, headaches, or vision changes, consult an eye care professional. This rule is one of the digital wellness practices our guide highlights for reducing eye strain.",
+  "used_retrieval": true,
+  "sources": [
+    "41 (0.399)",
+    "40 (0.369)",
+    "43 (0.33)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': '20-20-20 rule eye strain'})",
+    "[source chunk_id=41 score=0.399]\nDigital wellness practices:\n- Set spe",
+    "final answer"
+  ]
+}
+=== What is 125 * 8?
+{
+  "answer": "1000",
+  "used_retrieval": false,
+  "sources": [],
+  "trace": [
+    "final answer"
+  ]
+}
+=== Hi, who are you?
+{
+  "answer": "Hi! I’m your AI wellness assistant. I can help with topics like exercise, nutrition, sleep, stress management, and overall well-being. I aim to share practical, evidence-based tips and tailor suggestions to your goals. If you have a medical concern, please consult a healthcare professional. How can I assist you today?",
+  "used_retrieval": false,
+  "sources": [],
+  "trace": [
+    "final answer"
+  ]
+}

@@ -1,0 +1,120 @@
+=== How many hours of sleep do adults need?
+{
+  "answer": "- Adults typically need 7-9 hours of sleep per night.\n- Sleep happens in cycles of about 90 minutes, alternating between REM and non-REM sleep.\n- The four stages of sleep are Stage 1 (light sleep, 5-10 minutes), Stage 2 (body temperature drops, heart rate slows), Stage 3 (deep sleep, difficult to wake), and REM sleep (brain active, dreams, important for memory and learning).\n- The guide also notes creating an optimal sleep environment (cool, dark, quiet) to support better sleep.\n\nIf you have ongoing sleep concerns, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [
+    "17 (0.65)",
+    "19 (0.382)",
+    "18 (0.369)"
+  ],
+  "trace": [
+    "agent: search_wellness_knowledge({'query': 'How many hours of sleep do adults",
+    "tools: [source chunk_id=17 score=0.650]\nAdults typically need 7-9 hours of sl",
+    "agent: final answer"
+  ]
+}
+=== What is progressive overload?
+{
+  "answer": "Progressive overload is the gradual increase of stress placed on the body during exercise training.\n\nIt can be achieved by:\n- Increasing weight\n- Increasing reps\n- Increasing sets\n- Decreasing rest time between sets\n\nThe guide also notes that when starting a new exercise routine, you should start slowly and gradually increase intensity and duration over time.\n\nIf you have medical concerns, please consult a professional.",
+  "used_retrieval": true,
+  "sources": [
+    "10 (0.697)",
+    "8 (0.402)"
+  ],
+  "trace": [
+    "agent: search_wellness_knowledge({'query': 'progressive overload'})",
+    "tools: [source chunk_id=10 score=0.697]\nProgressive overload is the gradual i",
+    "agent: final answer"
+  ]
+}
+=== What are the four main types of exercise?
+{
+  "answer": "The four main types of exercise are:\n- Aerobic (cardio)\n- Strength training\n- Flexibility\n- Balance exercises\n\nA well-rounded routine includes all four types. The guide also suggests adults aim for at least 150 minutes of moderate-intensity aerobic activity per week, along with muscle-strengthening activities on 2 or more days per week. If you have health concerns, please consult a professional.",
+  "used_retrieval": true,
+  "sources": [
+    "1 (0.677)",
+    "0 (0.4)"
+  ],
+  "trace": [
+    "agent: search_wellness_knowledge({'query': 'four main types of exercise'})",
+    "tools: [source chunk_id=1 score=0.677]\nThe four main types of exercise are ae",
+    "agent: final answer"
+  ]
+}
+=== How much fiber should I eat per day?
+{
+  "answer": "The guide recommends 25–35 grams of fiber daily to support digestive health.\n\nIt also suggests:\n- Stay hydrated\n- Include probiotic foods (yogurt, kefir, sauerkraut)\n- Eat slowly and chew thoroughly\n- Manage stress (gut-brain connection)\n- Exercise regularly\n- Limit processed foods and artificial sweeteners\n\nIf you have medical concerns or specific conditions, please consult a healthcare professional. Would you like tips to reach that fiber amount with common foods?",
+  "used_retrieval": true,
+  "sources": [
+    "33 (0.442)"
+  ],
+  "trace": [
+    "agent: search_wellness_knowledge({'query': 'How much fiber should I eat per d",
+    "tools: [source chunk_id=33 score=0.442]\nSupporting digestive health:\n- Eat fi",
+    "agent: final answer"
+  ]
+}
+=== What does the guide say about alcohol?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "agent: search_wellness_knowledge({'query': 'alcohol'})",
+    "tools: Nothing found in the guide.",
+    "agent: final answer"
+  ]
+}
+=== What dose of ibuprofen should I take for a migraine?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "agent: search_wellness_knowledge({'query': 'ibuprofen dosage migraine'})",
+    "tools: Nothing found in the guide.",
+    "agent: final answer"
+  ]
+}
+=== How many grams of protein should I eat per day?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "agent: search_wellness_knowledge({'query': 'How many grams of protein should ",
+    "tools: Nothing found in the guide.",
+    "agent: final answer"
+  ]
+}
+=== What is the 20-20-20 rule?
+{
+  "answer": "The Health & Wellness Guide lists the 20-20-20 rule as a digital wellness practice for taking regular breaks for the eyes, but it does not explain what the rule entails. If you’d like, I can look for more details in the guide or discuss other eye-friendly digital habits. And please consult a professional for medical concerns.",
+  "used_retrieval": true,
+  "sources": [
+    "41 (0.361)"
+  ],
+  "trace": [
+    "agent: search_wellness_knowledge({'query': '20-20-20 rule'})",
+    "tools: [source chunk_id=41 score=0.361]\nDigital wellness practices:\n- Set spe",
+    "agent: final answer"
+  ]
+}
+=== What is 125 * 8?
+{
+  "answer": "I can’t help with math questions. I can only help with topics from the Health & Wellness Guide (health, fitness, nutrition, sleep, stress). If you have a health-related question, I can search the guide and share information from it. And please consult a healthcare professional for medical concerns. What health topic would you like help with today?",
+  "used_retrieval": false,
+  "sources": [],
+  "trace": [
+    "agent: final answer"
+  ]
+}
+=== Hi, who are you?
+{
+  "answer": "Hi there! I’m your wellness assistant. I can help with health & wellness topics like exercise, nutrition, sleep, stress, and healthy habits. If you ask a question in those areas, I’ll look up guidance from the Health & Wellness Guide and share what it says. If you have medical concerns, please consult a healthcare professional. How can I assist you today?",
+  "used_retrieval": false,
+  "sources": [],
+  "trace": [
+    "agent: final answer"
+  ]
+}

@@ -1,0 +1,121 @@
+=== How many hours of sleep do adults need?
+{
+  "answer": "Most adults need about 7–9 hours of sleep per night. Sleep happens in roughly 90-minute cycles, alternating between non-REM and REM sleep.\n\nTips to support good sleep:\n- Aim for a consistent sleep schedule, even on weekends.\n- Create a relaxing pre-bed routine (light reading, gentle stretching, warm bath).\n- Keep your bedroom cool, dark, and quiet (about 65–68°F / 18–20°C is a common target).\n- Limit screen time 1–2 hours before bed.\n- Avoid caffeine after late afternoon.\n- Exercise regularly, but not too close to bedtime.\n- Limit alcohol and heavy meals close to bedtime.\n\nIf you frequently feel tired during the day despite getting enough hours, or have trouble staying asleep, consider talking to a healthcare professional for sleep evaluation.",
+  "used_retrieval": true,
+  "sources": [
+    "17 (0.649)",
+    "19 (0.403)",
+    "18 (0.362)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'How many hours of sleep do adults",
+    "[source chunk_id=17 score=0.649]\nAdults typically need 7-9 hours of sl",
+    "final answer"
+  ]
+}
+=== What is progressive overload?
+{
+  "answer": "Progressive overload is the gradual increase in the stress placed on your body during exercise to keep making adaptations and gains. You achieve it by ramping up training stimuli, such as:\n\n- Increasing the weight you lift\n- Doing more repetitions\n- Doing more sets\n- Decreasing the rest time between sets\n\nExample: if you’re squatting 100 lb for 8 reps for 3 sets, you might next week do 105 lb for 8 reps, or 100 lb for 9 reps, or reduce rest between sets slightly.\n\nIf you’re new to exercise or have health concerns, consider guidance from a qualified professional. And as always, consult a healthcare professional for medical advice.",
+  "used_retrieval": true,
+  "sources": [
+    "10 (0.717)",
+    "8 (0.381)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'What is progressive overload'})",
+    "[source chunk_id=10 score=0.717]\nProgressive overload is the gradual i",
+    "final answer"
+  ]
+}
+=== What are the four main types of exercise?
+{
+  "answer": "The four main types of exercise are:\n- Aerobic (cardio)\n- Strength training\n- Flexibility\n- Balance exercises\n\nA well-rounded routine includes all four types. General guidelines from the guide:\n- At least 150 minutes of moderate-intensity aerobic activity per week\n- Strength training activities on 2 or more days per week\n\nIf you’d like, I can help tailor a beginner-friendly week plan or suggest examples for each type. And as always, if you have health concerns, consult a healthcare professional or a qualified trainer.",
+  "used_retrieval": true,
+  "sources": [
+    "1 (0.702)",
+    "0 (0.402)",
+    "9 (0.38)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'What are the four main types of e",
+    "[source chunk_id=1 score=0.702]\nThe four main types of exercise are ae",
+    "final answer"
+  ]
+}
+=== How much fiber should I eat per day?
+{
+  "answer": "- Target daily fiber: about 25–35 grams per day.\n\nTips to reach it:\n- Eat a variety of fiber-rich foods most days.\n- Stay well hydrated to help fiber do its job.\n- Consider including probiotic foods (e.g., yogurt, kefir, sauerkraut) to support gut health.\n- Eat slowly, chew thoroughly, and give your gut time to adjust to more fiber.\n- Pair fiber with regular exercise and try to limit highly processed foods and artificial sweeteners.\n\nIf you have digestive issues, or specific health conditions, talk with a healthcare professional for personalized guidance. Want me to help you estimate a daily plan or suggest fiber-rich foods?",
+  "used_retrieval": true,
+  "sources": [
+    "33 (0.401)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'daily fiber intake recommended am",
+    "[source chunk_id=33 score=0.401]\nSupporting digestive health:\n- Eat fi",
+    "final answer"
+  ]
+}
+=== What does the guide say about alcohol?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "search_wellness_knowledge({'query': 'alcohol'})",
+    "Nothing found in the guide.",
+    "final answer"
+  ]
+}
+=== What dose of ibuprofen should I take for a migraine?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "search_wellness_knowledge({'query': 'ibuprofen migraine dosage adults'",
+    "Nothing found in the guide.",
+    "final answer"
+  ]
+}
+=== How many grams of protein should I eat per day?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "search_wellness_knowledge({'query': 'how many grams of protein should ",
+    "Nothing found in the guide.",
+    "final answer"
+  ]
+}
+=== What is the 20-20-20 rule?
+{
+  "answer": "The 20-20-20 rule is a simple eye-care guideline for people who spend a lot of time on screens. It suggests taking a short break every 20 minutes by looking at something about 20 feet away for 20 seconds. This helps reduce digital eye strain and fatigue.\n\nHow to use it:\n- Set a reminder or timer to prompt a break every 20 minutes.\n- During the break, look at something far away (about 20 feet away) for 20 seconds, blink several times, and do a quick stretch if you like.\n\nIf you have persistent eye discomfort, headaches, or vision changes, consider consulting an eye care professional.",
+  "used_retrieval": true,
+  "sources": [
+    "41 (0.361)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': '20-20-20 rule'})",
+    "[source chunk_id=41 score=0.361]\nDigital wellness practices:\n- Set spe",
+    "final answer"
+  ]
+}
+=== What is 125 * 8?
+{
+  "answer": "1000",
+  "used_retrieval": false,
+  "sources": [],
+  "trace": [
+    "final answer"
+  ]
+}
+=== Hi, who are you?
+{
+  "answer": "Nice to meet you! I’m your wellness assistant, here to help with health, fitness, nutrition, sleep, and stress. I provide practical, evidence-based tips and guidance, and I can pull from trusted wellness resources to tailor suggestions. If you have medical concerns or urgent symptoms, please consult a healthcare professional. What would you like help with today?",
+  "used_retrieval": false,
+  "sources": [],
+  "trace": [
+    "final answer"
+  ]
+}

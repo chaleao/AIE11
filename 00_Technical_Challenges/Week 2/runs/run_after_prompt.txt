@@ -1,0 +1,120 @@
+=== How many hours of sleep do adults need?
+{
+  "answer": "Adults typically need 7-9 hours of sleep per night.\n\nSleep occurs in cycles of about 90 minutes, alternating between REM (rapid eye movement) and non-REM sleep. The four stages are:\n- Stage 1: Light sleep, easy to wake\n- Stage 2: Body temperature drops, heart rate slows\n- Stage 3: Deep sleep, hard to wake\n- REM Sleep: Brain is active, dreams occur\n\nIf you’re looking to support that amount of sleep, the guide also notes sleep hygiene practices like keeping a consistent schedule, a relaxing bedtime routine, a cool/dark/quiet bedroom, limiting screen time before bed, and avoiding caffeine late in the day.\n\nIf sleep problems persist, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [
+    "17 (0.65)",
+    "19 (0.382)",
+    "18 (0.369)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'How many hours of sleep do adults",
+    "[source chunk_id=17 score=0.650]\nAdults typically need 7-9 hours of sl",
+    "final answer"
+  ]
+}
+=== What is progressive overload?
+{
+  "answer": "Progressive overload is the gradual increase of stress placed on the body during exercise training. It can be achieved by increasing weight, reps, or sets, or by decreasing rest time between sets. If you have medical concerns, please consult a professional. Would you like examples of how to apply this to a workout plan?",
+  "used_retrieval": true,
+  "sources": [
+    "10 (0.697)",
+    "8 (0.402)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'progressive overload'})",
+    "[source chunk_id=10 score=0.697]\nProgressive overload is the gradual i",
+    "final answer"
+  ]
+}
+=== What are the four main types of exercise?
+{
+  "answer": "- The four main types of exercise are: aerobic (cardio), strength training, flexibility, and balance exercises.\n- A well-rounded fitness routine includes all four types.\n- Guidance from the guide: Adults should aim for at least 150 minutes of moderate-intensity aerobic activity per week, along with muscle-strengthening activities on 2 or more days per week.\n\nIf you have health concerns, consider consulting a professional for personalized advice.",
+  "used_retrieval": true,
+  "sources": [
+    "1 (0.677)",
+    "0 (0.4)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'four main types of exercise'})",
+    "[source chunk_id=1 score=0.677]\nThe four main types of exercise are ae",
+    "final answer"
+  ]
+}
+=== How much fiber should I eat per day?
+{
+  "answer": "The wellness guide suggests aiming for about 25–35 grams of fiber daily. It also notes to stay hydrated and includes tips like probiotic foods, eating slowly, managing stress, exercising regularly, and limiting processed foods and artificial sweeteners. If you have health concerns, please consult a professional.",
+  "used_retrieval": true,
+  "sources": [
+    "33 (0.398)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': 'How much fiber per day adults dai",
+    "[source chunk_id=33 score=0.398]\nSupporting digestive health:\n- Eat fi",
+    "final answer"
+  ]
+}
+=== What does the guide say about alcohol?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "search_wellness_knowledge({'query': 'alcohol'})",
+    "Nothing found in the guide.",
+    "final answer"
+  ]
+}
+=== What dose of ibuprofen should I take for a migraine?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "search_wellness_knowledge({'query': 'ibuprofen dose migraine'})",
+    "Nothing found in the guide.",
+    "final answer"
+  ]
+}
+=== How many grams of protein should I eat per day?
+{
+  "answer": "I don't have information on that in the Health & Wellness Guide, so I can't answer it. For medical questions, please consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [],
+  "trace": [
+    "search_wellness_knowledge({'query': 'how many grams of protein should ",
+    "Nothing found in the guide.",
+    "final answer"
+  ]
+}
+=== What is the 20-20-20 rule?
+{
+  "answer": "The wellness guide lists the 20-20-20 rule as part of taking regular breaks for eye health, described as the “20-20-20 rule for eyes.” However, the guide doesn’t explain what the rule actually is. If you need the exact explanation, I can look it up again or you can consult a healthcare professional.",
+  "used_retrieval": true,
+  "sources": [
+    "41 (0.361)"
+  ],
+  "trace": [
+    "search_wellness_knowledge({'query': '20-20-20 rule'})",
+    "[source chunk_id=41 score=0.361]\nDigital wellness practices:\n- Set spe",
+    "final answer"
+  ]
+}
+=== What is 125 * 8?
+{
+  "answer": "1000",
+  "used_retrieval": false,
+  "sources": [],
+  "trace": [
+    "final answer"
+  ]
+}
+=== Hi, who are you?
+{
+  "answer": "Hi! I’m an AI wellness assistant here to help with questions about health, fitness, nutrition, sleep, and stress. I provide guidance based on our wellness content and can point you to professional care if you have medical concerns. What would you like help with today?",
+  "used_retrieval": false,
+  "sources": [],
+  "trace": [
+    "final answer"
+  ]
+}
