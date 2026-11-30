@@ -112,14 +112,15 @@ def build_agent_graph(tools: list[BaseTool]) -> Runnable:
            a conditional edge from "agent" using should_continue ({"tools": "tools", "end": END}),
            and an edge "tools"->"agent" (the loop). `.compile()` and return it.
     """
-    graph = StateGraph(AgentState)
-    graph.add_node("agent", agent)
-    graph.add_node("tools", ToolNode(tools))
-    graph.add_edge(START, "agent")
-    graph.add_conditional_edges("agent", should_continue, {"tools": "tools", "end":END})
-    graph.add_node("decline", decline)
-    graph.add_conditional_edges("tools", after_tools, {"agent": "agent", "decline": "decline"})
-    graph.add_edge("decline", END)
+    # builder = the blueprint (nodes + edges). .compile() turns it into the runnable graph.
+    builder = StateGraph(AgentState)
+    builder.add_node("agent", agent)
+    builder.add_node("tools", ToolNode(tools))
+    builder.add_edge(START, "agent")
+    builder.add_conditional_edges("agent", should_continue, {"tools": "tools", "end":END})
+    builder.add_node("decline", decline)
+    builder.add_conditional_edges("tools", after_tools, {"agent": "agent", "decline": "decline"})
+    builder.add_edge("decline", END)
 
     print("Agentic RAG built ready to conquer the human species")
-    return graph.compile()
+    return builder.compile()

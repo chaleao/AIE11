@@ -38,12 +38,12 @@ def build_agent(corpus_path: Path, k: int = 3) -> Runnable:
     return build_agent_graph(tools)
 
 
-def answer_question(request: AskRequest, agent: Runnable) -> AskResponse:
+def answer_question(request: AskRequest, graph: Runnable) -> AskResponse:
     """Run the agent for one question and build the AskResponse.
 
     Args:
         request: the validated AskRequest (question + k).
-        agent: the compiled graph from build_agent().
+        graph: the compiled graph from build_agent().
 
     Returns:
         An AskResponse: the final answer, whether retrieval was used, the cited sources,
@@ -74,8 +74,10 @@ def answer_question(request: AskRequest, agent: Runnable) -> AskResponse:
                             preview=<first ~160 chars>). This is exactly the structured-output
                             seam from the notebook: messy text in, typed objects out.
     """
-    # request.k travels to the search tool through the run config (the graph is built once at startup)
-    result = agent.invoke(
+    # graph.invoke runs the state machine from START to END, looping between agent and tools as many
+    # times as the routers decide, and returns the final state. request.k reaches the search tool
+    # through the run config (the graph is built once at startup).
+    result = graph.invoke(
         {"messages": [HumanMessage(content=request.question)]},
         config={"configurable": {"k": request.k}},
     )
