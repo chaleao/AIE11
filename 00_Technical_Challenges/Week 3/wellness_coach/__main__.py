@@ -48,7 +48,7 @@ def _trace(result: dict) -> str:
 
 def _reply(result: dict) -> str:
     msgs = result.get("messages", [])
-    return msgs[-1].content if msgs else "(no response)"
+    return msgs[-1].text if msgs else "(no response)"
 
 
 def run_turn(agent, messages: list[dict]) -> dict:
