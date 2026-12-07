@@ -15,6 +15,7 @@ dependencies = [
     # optional second (web) source - needs TAVILY_API_KEY
     "langchain-tavily>=0.2.0",
     "python-dotenv>=1.2.4",
+    "numpy>=2.5.5",
 ]
 
 # Add a dependency with:  uv add <package>
