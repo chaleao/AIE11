@@ -17,7 +17,7 @@ from pathlib import Path
 from deepagents.backends import FilesystemBackend
 from langchain_openai import ChatOpenAI
 
-COORDINATOR_MODEL = "gpt-5.6-sol"
+COORDINATOR_MODEL = "gpt-5.4-mini"
 WORKER_MODEL = "gpt-5.4-mini"
 
 

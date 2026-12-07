@@ -25,6 +25,16 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from deepagents import create_deep_agent
+from deepagents.backends import FilesystemBackend
+from deepagents.middleware import SkillsMiddleware
+from deepagents.middleware.summarization import SummarizationMiddleware
+from langchain.agents.middleware import (
+    ClearToolUsesEdit,
+    ContextEditingMiddleware,
+    TodoListMiddleware,
+)
+
 from .knowledge import make_guide_tool
 from .memory import build_store, make_memory_tools
 from .models import coordinator_model, make_backend, worker_model
@@ -71,7 +81,14 @@ def build_middleware(worker) -> list:
         loop. Copy the stack from Deep Agents Task 6 and pick your own
         ``trigger`` / ``keep`` numbers - then justify them in DECISIONS.md.
     """
-    raise NotImplementedError("agent.py: implement build_middleware (Pillars ①②)")
+    backend = make_backend()
+    skills_backend = FilesystemBackend(root_dir=str(Path(SKILLS_DIR).parent), virtual_mode=True)
+    return [
+        TodoListMiddleware(),
+        ContextEditingMiddleware(edits=[ClearToolUsesEdit(trigger=15000, keep=3)]),
+        SummarizationMiddleware(model=worker, backend=backend, trigger=("tokens", 20000), keep=("tokens", 6000)),
+        SkillsMiddleware(backend=skills_backend, sources=["/skills/"]),
+    ]
 
 
 def build_wellness_agent(user_id: str = "sam"):
@@ -102,4 +119,16 @@ def build_wellness_agent(user_id: str = "sam"):
         only through the two memory tools that close over it, so build the store
         once here and pass its tools in ``tools=``.
     """
-    raise NotImplementedError("agent.py: implement build_wellness_agent (capstone)")
+    worker = worker_model()
+    tools = [make_guide_tool()]
+
+    memory_tools = make_memory_tools(build_store(), user_id)
+
+    return create_deep_agent(
+        model=coordinator_model(),
+        backend=make_backend(),
+        tools=tools + memory_tools,
+        subagents=build_specialists(worker, tools=tools),
+        middleware=build_middleware(worker),
+        system_prompt=SYSTEM_PROMPT,
+    )

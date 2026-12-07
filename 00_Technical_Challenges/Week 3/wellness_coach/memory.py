@@ -18,6 +18,10 @@ then write your own - pasting them in is not the assignment.
 
 from __future__ import annotations
 
+import uuid
+
+from langchain_core.tools import tool
+from langchain_openai import OpenAIEmbeddings
 from langgraph.store.memory import InMemoryStore
 
 EMBED_MODEL = "text-embedding-3-small"
@@ -42,7 +46,8 @@ def build_store() -> InMemoryStore:
         the core challenge (one run, many conversations); making it survive a
         restart - SqliteStore / PostgresStore - is the headline Step 4 swap.
     """
-    raise NotImplementedError("memory.py: implement build_store (Pillar ④)")
+    embeddings = OpenAIEmbeddings(model=EMBED_MODEL)
+    return InMemoryStore(index={"embed": embeddings, "dims": EMBED_DIMS})
 
 
 def make_memory_tools(store: InMemoryStore, user_id: str) -> list:
@@ -72,4 +77,18 @@ def make_memory_tools(store: InMemoryStore, user_id: str) -> list:
         each hit's ``.value["text"]`` is what you stored. This is Deep Agents
         Task 8's ``remember_fact`` / ``recall_facts``, scoped to ``user_id``.
     """
-    raise NotImplementedError("memory.py: implement make_memory_tools (Pillar ④)")
+    namespace = (user_id, "preferences")
+
+    @tool
+    def remember_preference(preference: str) -> str:
+        """Save one durable fact about the user: a goal, constraint, injury, allergy, or preference."""
+        store.put(namespace, str(uuid.uuid4()), {"text": preference})
+        return f"Remembered: {preference}"
+
+    @tool
+    def recall_preferences(query: str) -> str:
+        """Recall what you know about the user that relates to the query, searched by meaning."""
+        hits = store.search(namespace, query=query, limit=5)
+        return "\n".join(f"- {hit.value['text']}" for hit in hits) or "(nothing remembered yet)"
+
+    return [remember_preference, recall_preferences]
